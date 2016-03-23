@@ -1,10 +1,8 @@
-Welcome to the miheating wiki!
+Notes for setting up the Raspberry PI Model B+.
 
-Notes for setting the Raspberry PI.
+Download [Minibian](https://minibianpi.wordpress.com/) (2016-02-12 at time of writing)
 
-Using [Minibian|https://minibianpi.wordpress.com/] (2016-02-12 at time of writing)
-
-Copying the image onto SD card (from a Mac) using the [guide|https://www.raspberrypi.org/documentation/installation/installing-images/mac.md]:
+Copying the image onto SD card (from a Mac) using the [guide](https://www.raspberrypi.org/documentation/installation/installing-images/mac.md):
 
     diskutil unmountDisk /dev/disk2
     sudo dd bs=1m if=2016-03-12-jessie-minibian.img of=/dev/rdisk2
