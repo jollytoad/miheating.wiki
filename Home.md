@@ -1,0 +1,67 @@
+Welcome to the miheating wiki!
+
+Notes for setting the Raspberry PI.
+
+Using [Minibian|https://minibianpi.wordpress.com/] (2016-02-12 at time of writing)
+
+Copying the image onto SD card (from a Mac) using the [guide|https://www.raspberrypi.org/documentation/installation/installing-images/mac.md]:
+
+    diskutil unmountDisk /dev/disk2
+    sudo dd bs=1m if=2016-03-12-jessie-minibian.img of=/dev/rdisk2
+    sudo diskutil eject /dev/rdisk2
+
+Insert the SD card into the PI and boot.
+
+    ssh root@192.168.1.102
+
+Password: raspberry
+
+Now configure the PI:
+
+    passwd
+    apt-get update
+    apt-get install nano sudo raspi-config
+    raspi-config
+
+Now expand the FS to fill the SD card, change the hostname, and whatever else, then reboot.
+
+Add pi user:
+
+    adduser pi
+    usermod -a -G sudo pi
+
+Login again as pi:
+
+    ssh pi@192.168.1.102
+
+Install Node.js:
+
+    wget https://nodejs.org/dist/v5.9.1/node-v5.9.1-linux-armv6l.tar.gz
+    tar -xvf node-v5.9.1-linux-armv6l.tar.gz
+    cd node-v5.9.1-linux-armv6l
+    sudo cp -R * /usr/local/
+
+Installing and running miheating:
+
+    sudo apt-get install git
+    git clone https://github.com/jollytoad/miheating.git
+    cd miheating
+    npm install --production
+
+    nano auth.js
+
+Add the basic authentication string for mihome4u site:
+
+    module.exports = "Basic ..."
+
+Now start running it in a tmux session:
+
+    sudo apt-get install tmux
+    tmux
+    npm start
+
+To detach from tmux (leaving miheating running): Ctrl+b d
+
+To re-attach to tmux session:
+
+    tmux attach
