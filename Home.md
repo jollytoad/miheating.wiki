@@ -41,7 +41,7 @@ Install Node.js:
 
 Installing requirement to build serialport node module:
 
-    sudo apt-get install python gcc make
+    sudo apt-get install python gcc g++ make
 
 Installing and running miheating:
 
