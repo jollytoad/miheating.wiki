@@ -39,6 +39,10 @@ Install Node.js:
     cd node-v5.9.1-linux-armv6l
     sudo cp -R * /usr/local/
 
+Installing python (only required to build serialport node module):
+
+    sudo apt-get install python
+
 Installing and running miheating:
 
     sudo apt-get install git
