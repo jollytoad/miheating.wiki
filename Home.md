@@ -56,6 +56,8 @@ Add the basic authentication string for mihome4u site:
 
     module.exports = "Basic ..."
 
+Edit settings.js as appropriate.
+
 Now start running it in a tmux session:
 
     sudo apt-get install tmux
