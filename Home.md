@@ -74,4 +74,4 @@ Upgrading:
 
     cd miheating
     git pull
-    npm upgrade
+    npm upgrade --production
