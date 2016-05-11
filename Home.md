@@ -34,9 +34,9 @@ Login again as pi:
 
 Install Node.js:
 
-    wget https://nodejs.org/dist/v5.9.1/node-v5.9.1-linux-armv6l.tar.gz
-    tar -xvf node-v5.9.1-linux-armv6l.tar.gz
-    cd node-v5.9.1-linux-armv6l
+    wget https://nodejs.org/dist/v6.1.0/node-v6.1.0-linux-armv6l.tar.gz
+    tar -xvf node-v6.1.0-linux-armv6l.tar.gz
+    cd node-v6.1.0-linux-armv6l
     sudo cp -R * /usr/local/
 
 Installing requirement to build serialport node module:
@@ -69,3 +69,9 @@ To detach from tmux (leaving miheating running): Ctrl+b d
 To re-attach to tmux session:
 
     tmux attach
+
+Upgrading:
+
+    cd miheating
+    git pull
+    npm upgrade
