@@ -58,20 +58,20 @@ Add the basic authentication string for mihome4u site:
 
 Edit settings.js as appropriate.
 
-Now start running it in a tmux session:
+Setup systemd...
 
-    sudo apt-get install tmux
-    tmux
-    npm start
+    sudo cp systemd/miheating.service /lib/systemd/system
+    sudo systemctl daemon-reload
+    sudo systemctl enable miheating
+    sudo systemctl start miheating
 
-To detach from tmux (leaving miheating running): Ctrl+b d
+To view logs...
 
-To re-attach to tmux session:
-
-    tmux attach
+    sudo journalctl -u miheating
 
 Upgrading:
 
     cd miheating
     git pull
     npm upgrade --production
+    sudo systemctl restart miheating
